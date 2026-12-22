@@ -6,7 +6,7 @@ import useInterval from "./useInterval"
 
 const canvasX = 1000
 const canvasY = 1000
-const initialSnake = [ [ 4, 10 ], [ 4, 10 ] ]
+const initialSnake = [ [ 4, 10 ], [ 4, 9 ] ]
 const initialApple = [ 14, 10 ]
 const scale = 50
 const timeDelay = 100
@@ -20,6 +20,7 @@ function App() {
 	const [ delay, setDelay ] = useState<number | null>(null)
 	const [ gameOver, setGameOver ] = useState(false)
 	const [ score, setScore ] = useState(0)
+	const highScore = Number(localStorage.getItem("snakeScore")) || 0
 
 	useInterval(() => runGame(), delay)
 
@@ -112,7 +113,7 @@ function App() {
 	return (
 		<div onKeyDown={(e) => changeDirection(e)}>
 			<img id="fruit" src={AppleLogo} alt="fruit" width="30" />
-			<img src={Monitor} alt="fruit" width="4000" className="monitor" />
+			<img src={Monitor} alt="Vecchio monitor" width="4000" className="monitor" />
 			<canvas className="playArea" ref={canvasRef} width={`${canvasX}px`} height={`${canvasY}px`} />
 			{gameOver && <div className="gameOver">Game Over</div>}
 			<button onClick={play} className="playButton">
@@ -120,7 +121,7 @@ function App() {
 			</button>
 			<div className="scoreBox">
 				<h2>Score: {score}</h2>
-				<h2>High Score: {localStorage.getItem("snakeScore")}</h2>
+				<h2>High Score: {highScore}</h2>
 			</div>
 		</div>
 	)
